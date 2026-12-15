@@ -112,6 +112,41 @@ nav a:hover,nav a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
 </section>
 
 <style>
+.cx{background:var(--ox);color:#fff}
+.cx h2{color:#fff}
+.cx .sub{margin-top:12px;color:rgba(255,255,255,.85);max-width:44em}
+.cxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.cxg article{padding:24px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:10px}
+.cxg .tag{align-self:flex-start;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--acc);color:#2b2628}
+.cxg h3{font-size:20px;color:#fff}
+.cxg p{color:rgba(255,255,255,.85);font-size:16px}
+@media(max-width:900px){.cxg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cx band" id="complex-patients">
+  <div class="wrap">
+    <h2>Complex patients we have transplanted</h2>
+    <p class="sub">Some patients are turned away because their condition seems too risky for a transplant. These are a few of the difficult situations we have managed successfully.</p>
+    <div class="cxg">
+      <article>
+        <span class="tag">India's first</span>
+        <h3>Deceased donor liver transplant with a permanent pacemaker</h3>
+        <p>India's first deceased donor liver transplant in a patient with a permanent cardiac pacemaker. A pacemaker needs careful planning throughout a long operation, so that the heart rhythm stays safe from start to finish.</p>
+      </article>
+      <article>
+        <span class="tag">Rat poison</span>
+        <h3>Yellow phosphorus (Ratol) poisoning</h3>
+        <p>Yellow phosphorus in rat-killer paste can destroy the liver within days. Our patient was transplanted 7 days after slipping into grade 4 hepatic encephalopathy - a deep coma caused by liver failure - and made a successful recovery.</p>
+      </article>
+      <article>
+        <span class="tag">100% 1-year survival</span>
+        <h3>Liver cancer with portal vein branch thrombosis</h3>
+        <p>Hepatocellular carcinoma (HCC) with a clot (thrombosis) in a branch of the portal vein, the main vein entering the liver, is often considered beyond transplant. With downstaging treatment to shrink and control the cancer first, these patients were then transplanted, with 100% one-year survival at Royal Care.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
 .mp{background:var(--soft);border-block:1px solid var(--line)}
 .mp .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .mp .txt p{margin-top:16px;max-width:40em}
