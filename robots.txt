@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drilangosethu.com/sitemap.xml
