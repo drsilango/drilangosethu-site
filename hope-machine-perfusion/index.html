@@ -45,18 +45,20 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:rgba(255,255,255,.85)}
 nav a:hover,nav a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
-.sub{flex:none;display:flex;align-items:center;border-radius:8px}
-.sub>a{padding-right:4px}
-.sub>button{border:0;background:none;color:rgba(255,255,255,.85);cursor:pointer;padding:0;width:32px;height:44px;border-radius:8px;display:grid;place-items:center}
-.sub>button svg{width:12px;height:12px;transition:transform .15s}
-.sub>button[aria-expanded=true] svg{transform:rotate(180deg)}
-.sub>button:hover{color:#fff}
-.sub>button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
-.sub.on{background:rgba(255,255,255,.1)}
-.sub.on>a{color:#fff;background:none}
-.menu{position:fixed;z-index:11;min-width:200px;padding:6px;background:var(--ox);border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
-.menu[hidden]{display:none}
-.menu a{display:block}
+nav .sub{flex:none;display:flex;align-items:center;border-radius:8px}
+nav .sub>a{padding-right:4px}
+nav .sub>button{border:0;background:none;color:rgba(255,255,255,.85);cursor:pointer;padding:0;width:32px;height:44px;border-radius:8px;display:grid;place-items:center}
+nav .sub>button svg{width:12px;height:12px;transition:transform .15s}
+nav .sub>button[aria-expanded=true] svg{transform:rotate(180deg)}
+nav .sub>button:hover{color:#fff}
+nav .sub>button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+nav .sub.on{background:rgba(255,255,255,.1)}
+nav .sub.on>a{color:#fff;background:none}
+nav .menu{position:fixed;z-index:11;min-width:200px;padding:6px;background:var(--ox);border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+nav .menu[hidden]{display:none}
+nav .menu a{display:block}
+nav .sub>button.lbl{display:flex;align-items:center;gap:10px;width:auto;padding:0 12px;font:600 15px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap}
+nav .sub.on>button.lbl{color:#fff}
 @media(max-width:1100px){header .wrap{flex-wrap:wrap;padding-block:8px;gap:2px}nav{width:100%;margin-inline:-12px}}
 </style>
 <header>
@@ -73,31 +75,37 @@ nav a:hover,nav a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
           <a href="/immunosuppression/">Immunosuppression</a>
         </div>
       </div>
+      <div class="sub">
+        <button type="button" class="lbl" aria-expanded="false" aria-controls="paed-menu">Paediatric liver transplant <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+        <div class="menu" id="paed-menu" hidden>
+          <a href="/biliary-atresia/">Biliary atresia</a>
+        </div>
+      </div>
       <a href="/living-donor-liver-transplant/">Living donor</a>
       <a href="/contact/">Contact</a>
     </nav>
   </div>
 </header>
 <script>
-{
-const sub = document.querySelector('.sub'), btn = sub.querySelector('button'), menu = sub.querySelector('.menu');
-const show = open => {
-  menu.hidden = !open;
-  btn.setAttribute('aria-expanded', open);
-  if (!open) return;
-  const r = sub.getBoundingClientRect();
-  menu.style.top = r.bottom + 'px';
-  menu.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - menu.offsetWidth - 8)) + 'px';
-};
-let hovered = false;
-sub.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; show(true); } });
-sub.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; show(false); } });
-btn.addEventListener('click', () => show(hovered || menu.hidden));
-sub.addEventListener('focusout', e => { if (e.relatedTarget && !sub.contains(e.relatedTarget)) show(false); });
-document.addEventListener('click', e => { if (!sub.contains(e.target)) show(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { if (menu.contains(document.activeElement)) btn.focus(); show(false); } });
-sub.parentElement.addEventListener('scroll', () => show(false));
-addEventListener('resize', () => show(false));
+for (const sub of document.querySelectorAll('nav .sub')) {
+  const btn = sub.querySelector('button'), menu = sub.querySelector('.menu');
+  const show = open => {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open);
+    if (!open) return;
+    const r = sub.getBoundingClientRect();
+    menu.style.top = r.bottom + 'px';
+    menu.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - menu.offsetWidth - 8)) + 'px';
+  };
+  let hovered = false;
+  sub.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; show(true); } });
+  sub.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; show(false); } });
+  btn.addEventListener('click', () => show(hovered || menu.hidden));
+  sub.addEventListener('focusout', e => { if (e.relatedTarget && !sub.contains(e.relatedTarget)) show(false); });
+  document.addEventListener('click', e => { if (!sub.contains(e.target)) show(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { if (menu.contains(document.activeElement)) btn.focus(); show(false); } });
+  sub.parentElement.addEventListener('scroll', () => show(false));
+  addEventListener('resize', () => show(false));
 }
 </script>
 
@@ -446,7 +454,7 @@ footer .note{flex-basis:100%;font-size:13.5px;color:rgba(255,255,255,.6);border-
   <div class="wrap">
     <div><b style="color:#fff">Dr. Ilango Sethu</b><br>Liver transplant &amp; HPB surgeon, Coimbatore</div>
     <div class="fl">
-      <a href="/about/">About</a><a href="/liver-transplant/">Liver transplant</a><a href="/living-donor-liver-transplant/">Living donor</a><a href="/hope-machine-perfusion/">Machine perfusion</a><a href="/immunosuppression/">Immunosuppression</a><a href="/contact/">Contact</a>
+      <a href="/about/">About</a><a href="/liver-transplant/">Liver transplant</a><a href="/living-donor-liver-transplant/">Living donor</a><a href="/hope-machine-perfusion/">Machine perfusion</a><a href="/immunosuppression/">Immunosuppression</a><a href="/biliary-atresia/">Biliary atresia</a><a href="/contact/">Contact</a>
     </div>
     <p class="note">The information on this website is for general education and does not replace a consultation with a doctor. &copy; 2026 Dr. Ilango Sethu.</p>
   </div>
