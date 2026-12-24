@@ -164,6 +164,55 @@ for (const sub of document.querySelectorAll('nav .sub')) {
 </section>
 
 <style>
+.key{background:var(--soft);border-block:1px solid var(--line)}
+.key .lede{margin-top:12px;color:var(--mute);max-width:46em}
+.key ul{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.key li{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.key .when{font-size:14px;font-weight:800;color:var(--ox2)}
+.key h3{font-size:clamp(20px,2vw,24px);line-height:1.2}
+.key li p{color:var(--mute)}
+.key .you{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--ink)!important}
+.key .you b{display:block;font-size:14px;color:var(--ox2)}
+.key li a{font-weight:700;color:var(--ox2)}
+@media(max-width:820px){.key ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="key band" id="key-experience">
+  <div class="wrap">
+    <h2>Key experience</h2>
+    <p class="lede">Training in India, the United States and Japan, and ten years of living donor liver transplant - and what each means for you as a patient.</p>
+    <ul>
+      <li>
+        <span class="when">2014 - 2016 | UPMC, Pittsburgh, USA</span>
+        <h3>Two years of transplant fellowship in the United States</h3>
+        <p>An American Society of Transplant Surgeons (ASTS) fellowship, taken after completing his surgical training in India. He trained with Dr. Abhi Humar in one of the largest living donor liver transplant programmes in the country.</p>
+        <p class="you"><b>What this means for you</b>Structured training, with a set number of operations, a record of every case and regular assessment.</p>
+      </li>
+      <li>
+        <span class="when">2024 | NCCHD, Tokyo, Japan</span>
+        <h3>Liver transplant for babies and children</h3>
+        <p>A paediatric transplant fellowship at a leading centre for living donor liver transplant in children, including biliary atresia and metabolic liver diseases.</p>
+        <p class="you"><b>What this means for you</b>A surgeon trained for the very small blood vessels and special needs of a child.</p>
+        <a href="/biliary-atresia/">Biliary atresia</a>
+      </li>
+      <li>
+        <span class="when">Ten years | Living donor transplant</span>
+        <h3>Living donor liver transplant for adults and children</h3>
+        <p>First in South India to use simplified single-orifice outflow. From 2018 to 2024, 85% of his living donor recipients were alive at one year.</p>
+        <p class="you"><b>What this means for you</b>Tested techniques, and a plan ready if a complication occurs.</p>
+        <a href="/living-donor-liver-transplant/">Ten years of living donor transplant</a>
+      </li>
+      <li>
+        <span class="when">Complex patients</span>
+        <h3>Patients others may consider too risky</h3>
+        <p>These include India's first deceased donor liver transplant in a patient with a permanent pacemaker, and a successful transplant for rat-poison liver failure in deep coma.</p>
+        <p class="you"><b>What this means for you</b>A second opinion is worthwhile, even if you have been told a transplant is not possible.</p>
+        <a href="/liver-transplant/">Complex patients we have transplanted</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
 .focus{background:var(--soft);border-block:1px solid var(--line)}
 .focus .lede{margin-top:14px;color:var(--mute);max-width:44em}
 .fl2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:30px;list-style:none;padding:0}
