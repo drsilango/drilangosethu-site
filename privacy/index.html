@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Dr. Ilango Sethu</title>
+<meta name="description" content="How drilangosethu.com uses Google Analytics, and what happens to details you send by WhatsApp, phone or email.">
+<link rel="canonical" href="https://drilangosethu.com/privacy/">
+<meta property="og:title" content="Privacy - Dr. Ilango Sethu">
+<meta property="og:description" content="How this website uses Google Analytics and your contact details.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drilangosethu.com/privacy/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf9,#141213);--ink:light-dark(#2a2527,#eeeae8);--mute:light-dark(#6a6164,#b3abad);--ox:#4b4246;--ox2:light-dark(#6e5d63,#c2b0b6);--soft:light-dark(#f5f2f0,#1d1a1b);--line:light-dark(#e4dedb,#332f31);--acc:#d6b98f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,44px)}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--acc);color:#2b2628}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script src="/analytics.js" defer></script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:var(--ox);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--acc)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:rgba(255,255,255,.85)}
+nav a:hover,nav a[aria-current]{color:#fff;background:rgba(255,255,255,.1)}
+nav .sub{flex:none;display:flex;align-items:center;border-radius:8px}
+nav .sub>a{padding-right:4px}
+nav .sub>button{border:0;background:none;color:rgba(255,255,255,.85);cursor:pointer;padding:0;width:32px;height:44px;border-radius:8px;display:grid;place-items:center}
+nav .sub>button svg{width:12px;height:12px;transition:transform .15s}
+nav .sub>button[aria-expanded=true] svg{transform:rotate(180deg)}
+nav .sub>button:hover{color:#fff}
+nav .sub>button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+nav .sub.on{background:rgba(255,255,255,.1)}
+nav .sub.on>a{color:#fff;background:none}
+nav .menu{position:fixed;z-index:11;min-width:200px;padding:6px;background:var(--ox);border:1px solid rgba(255,255,255,.18);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+nav .menu[hidden]{display:none}
+nav .menu a{display:block}
+nav .sub>button.lbl{display:flex;align-items:center;gap:10px;width:auto;padding:0 12px;font:600 15px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap}
+nav .sub.on>button.lbl{color:#fff}
+@media(max-width:1100px){header .wrap{flex-wrap:wrap;padding-block:8px;gap:2px}nav{width:100%;margin-inline:-12px}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">Dr. Ilango Sethu<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <div class="sub">
+        <a href="/liver-transplant/">Liver transplant</a>
+        <button type="button" aria-expanded="false" aria-controls="lt-menu" aria-label="More on liver transplant"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+        <div class="menu" id="lt-menu" hidden>
+          <a href="/liver-specialist-coimbatore/">Liver specialist guide</a>
+          <a href="/hope-machine-perfusion/">Machine perfusion</a>
+          <a href="/immunosuppression/">Immunosuppression</a>
+        </div>
+      </div>
+      <div class="sub">
+        <button type="button" class="lbl" aria-expanded="false" aria-controls="paed-menu">Paediatric liver transplant <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+        <div class="menu" id="paed-menu" hidden>
+          <a href="/biliary-atresia/">Biliary atresia</a>
+        </div>
+      </div>
+      <div class="sub">
+        <a href="/living-donor-liver-transplant/">Living donor</a>
+        <button type="button" aria-expanded="false" aria-controls="ld-menu" aria-label="More on living donor transplant"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+        <div class="menu" id="ld-menu" hidden>
+          <a href="/living-donor-vs-deceased-donor/">Living or deceased donor?</a>
+        </div>
+      </div>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<script>
+for (const sub of document.querySelectorAll('nav .sub')) {
+  const btn = sub.querySelector('button'), menu = sub.querySelector('.menu');
+  const show = open => {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open);
+    if (!open) return;
+    const r = sub.getBoundingClientRect();
+    menu.style.top = r.bottom + 'px';
+    menu.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - menu.offsetWidth - 8)) + 'px';
+  };
+  let hovered = false;
+  sub.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; show(true); } });
+  sub.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = false; show(false); } });
+  btn.addEventListener('click', () => show(hovered || menu.hidden));
+  sub.addEventListener('focusout', e => { if (e.relatedTarget && !sub.contains(e.relatedTarget)) show(false); });
+  document.addEventListener('click', e => { if (!sub.contains(e.target)) show(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { if (menu.contains(document.activeElement)) btn.focus(); show(false); } });
+  sub.parentElement.addEventListener('scroll', () => show(false));
+  addEventListener('resize', () => show(false));
+}
+</script>
+
+<style>
+.ph{background:var(--ox);color:#fff}
+.ph h1{font-size:clamp(36px,5vw,56px);color:#fff}
+.ph .lede{margin-top:16px;font-size:clamp(17px,1.6vw,20px);color:rgba(255,255,255,.88);max-width:40em}
+.pv .wrap>*{max-width:44em}
+.pv h2{font-size:24px;margin:36px 0 10px}
+.pv h2:first-child{margin-top:0}
+.pv p+p{margin-top:12px}
+</style>
+<section class="ph band">
+  <div class="wrap">
+    <h1>Privacy</h1>
+    <p class="lede">What this website records when you visit, and what it does not.</p>
+  </div>
+</section>
+<section class="pv band">
+  <div class="wrap">
+    <h2>Visits to this website</h2>
+    <p>This website uses Google Analytics, a service from Google. It records the pages you open, how you reached the site (including from a Google ad), your approximate location, and the type of device and browser you use. It also counts taps on the WhatsApp, phone and email links.</p>
+    <p>Google Analytics uses cookies, which are small files stored in your browser. Google receives and processes this information. It is used to understand how the website and its advertisements are working.</p>
+    <p>Ad personalisation is turned off for this tracking. The website does not ask for your name, phone number or medical details, and does not send them to Google Analytics.</p>
+    <h2>Your choices</h2>
+    <p>You can block or delete cookies in your browser settings. The website will still work. Google also offers a <a href="https://tools.google.com/dlpage/gaoptout">browser add-on that turns off Google Analytics</a>, and explains <a href="https://policies.google.com/technologies/partner-sites">how it uses information from websites</a>.</p>
+    <h2>When you contact Dr. Ilango Sethu</h2>
+    <p>If you send a WhatsApp message or an email, or call, your message goes through WhatsApp, your email provider or your phone company, each with its own privacy terms. Please share only the medical details needed for your enquiry.</p>
+    <h2>Questions</h2>
+    <p>For questions about this page, or about details you have sent, write to <a href="mailto:drsilango@gmail.com">drsilango@gmail.com</a>.</p>
+    <p>Last updated: 1 January 2027.</p>
+  </div>
+</section>
+
+<style>
+footer{background:#2b2628;color:rgba(255,255,255,.78);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .note{flex-basis:100%;font-size:13.5px;color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+</style>
+<footer class="band" style="padding-block:36px">
+  <div class="wrap">
+    <div><b style="color:#fff">Dr. Ilango Sethu</b><br>MBBS, MS, MCh, FACS<br>Liver transplant &amp; HPB surgeon, Coimbatore<br>Tamil Nadu Medical Council Reg. No. 58450</div>
+    <div class="fl">
+      <a href="/about/">About</a><a href="/liver-specialist-coimbatore/">Liver specialist guide</a><a href="/liver-transplant/">Liver transplant</a><a href="/living-donor-liver-transplant/">Living donor</a><a href="/living-donor-vs-deceased-donor/">Living or deceased donor?</a><a href="/hope-machine-perfusion/">Machine perfusion</a><a href="/immunosuppression/">Immunosuppression</a><a href="/biliary-atresia/">Biliary atresia</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a>
+    </div>
+    <p class="note">The information on this website is for general education and does not replace a consultation with a doctor. &copy; 2026 Dr. Ilango Sethu.</p>
+  </div>
+</footer>
+
+</body>
+</html>
