@@ -5,6 +5,8 @@
   const ID = 'G-563P56TKZ4';
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
+  gtag('consent', 'default', { ad_personalization: 'denied', ad_user_data: 'granted', ad_storage: 'granted', analytics_storage: 'granted' });
+  gtag('set', 'allow_ad_personalization_signals', false);
   gtag('js', new Date());
   gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
   const s = document.createElement('script');
